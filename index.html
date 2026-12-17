@@ -105,13 +105,386 @@
     <link rel="manifest" href="/eng-dict-web/manifest.json" />
     <link rel="apple-touch-icon" sizes="180x180" href="/eng-dict-web/icons/apple-touch-icon-180.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/eng-dict-web/icons/icon-192.png" />
-  <link rel="icon" href="/eng-dict-web/favicon.ico"/></head>
+  <link rel="icon" href="/eng-dict-web/favicon.ico"/><!-- launch-screen:head:start -->
+    <!-- Brand launch screen: painted by the document itself, before any bundle,
+         so the very first frame the user sees is the app's own design instead of
+         an empty page. Styling only; the markup is injected at the top of the
+         body element by scripts/postprocess_web.py. Theme follows the boot
+         script's data-app-theme attribute, so a stored dark choice never flashes
+         light. -->
+    <style id="launch-screen-css">
+      #launch-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(env(safe-area-inset-top, 0px) + 20px) 26px calc(env(safe-area-inset-bottom, 0px) + 20px);
+        background:
+          radial-gradient(120% 66% at 50% -10%, rgba(99, 102, 241, 0.2) 0%, rgba(99, 102, 241, 0) 68%),
+          radial-gradient(95% 52% at 50% 112%, rgba(56, 189, 248, 0.13) 0%, rgba(245, 246, 251, 0) 72%),
+          linear-gradient(180deg, #f7f8fd 0%, #f4f5fb 100%);
+        transition: opacity 0.46s ease, transform 0.46s ease;
+        -webkit-tap-highlight-color: transparent;
+        overflow: hidden;
+      }
+      :root[data-app-theme='dark'] #launch-screen {
+        background:
+          radial-gradient(120% 74% at 50% -6%, rgba(79, 70, 229, 0.42) 0%, rgba(11, 16, 32, 0) 64%),
+          radial-gradient(90% 60% at 50% 112%, rgba(56, 189, 248, 0.18) 0%, rgba(11, 16, 32, 0) 62%),
+          linear-gradient(180deg, #0b1020 0%, #090d1a 100%);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-app-theme='light']) #launch-screen {
+          background:
+            radial-gradient(120% 74% at 50% -6%, rgba(79, 70, 229, 0.42) 0%, rgba(11, 16, 32, 0) 64%),
+            radial-gradient(90% 60% at 50% 112%, rgba(56, 189, 248, 0.18) 0%, rgba(11, 16, 32, 0) 62%),
+            linear-gradient(180deg, #0b1020 0%, #090d1a 100%);
+        }
+      }
+      #launch-screen.is-hidden {
+        opacity: 0;
+        transform: scale(1.02);
+        pointer-events: none;
+      }
+      .launch-active,
+      .launch-active body {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+      }
+      #launch-screen .launch-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        animation: launch-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #launch-screen .launch-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+      #launch-screen .launch-glow {
+        position: absolute;
+        width: 208px;
+        height: 208px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, rgba(99, 102, 241, 0) 68%);
+        filter: blur(2px);
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-glow {
+        background: radial-gradient(circle, rgba(129, 140, 248, 0.34) 0%, rgba(129, 140, 248, 0) 68%);
+      }
+      #launch-screen .launch-badge {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        border-radius: 28px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(145deg, #6366f1 0%, #4f46e5 52%, #4338ca 100%);
+        box-shadow:
+          0 20px 38px -16px rgba(79, 70, 229, 0.7),
+          inset 0 1px 0 rgba(255, 255, 255, 0.32),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-badge {
+        background: linear-gradient(145deg, #818cf8 0%, #6366f1 55%, #4f46e5 100%);
+        box-shadow:
+          0 22px 44px -18px rgba(99, 102, 241, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.34),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      }
+      #launch-screen .launch-badge svg {
+        width: 50px;
+        height: 50px;
+      }
+      #launch-screen .launch-title {
+        margin: 24px 0 0;
+        font-size: 31px;
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        color: #0f172a;
+      }
+      #launch-screen .launch-label {
+        margin-top: 12px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.36em;
+        text-transform: uppercase;
+        color: #6366f1;
+      }
+      #launch-screen .launch-sub {
+        margin-top: 14px;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: #64748b;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-title {
+        color: #f8fafc;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-label {
+        color: #a5b4fc;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-sub {
+        color: #94a3b8;
+      }
+      #launch-screen .launch-foot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 44px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      #launch-screen .launch-dots {
+        display: flex;
+        gap: 7px;
+      }
+      #launch-screen .launch-dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #6366f1;
+        opacity: 0.3;
+        animation: launch-dot 1.15s ease-in-out infinite;
+      }
+      #launch-screen .launch-dots span:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+      #launch-screen .launch-dots span:nth-child(3) {
+        animation-delay: 0.32s;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-dots span {
+        background: #a5b4fc;
+      }
+      #launch-screen .launch-bar {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+      }
+      #launch-screen.is-progress .launch-dots {
+        display: none;
+      }
+      #launch-screen.is-progress .launch-bar {
+        display: flex;
+      }
+      #launch-screen .launch-track {
+        position: relative;
+        width: 172px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.16);
+        overflow: hidden;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-track {
+        background: rgba(165, 180, 252, 0.2);
+      }
+      #launch-screen .launch-fill {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #6366f1, #818cf8);
+        transition: width 0.3s ease;
+      }
+      #launch-screen .launch-fill.is-indeterminate {
+        width: 38%;
+        animation: launch-slide 1.3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+      }
+      #launch-screen .launch-status {
+        min-height: 15px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #64748b;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-status {
+        color: #94a3b8;
+      }
+      #launch-screen .launch-hint {
+        font-size: 11px;
+        color: #94a3b8;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      :root[data-app-theme='dark'] #launch-screen .launch-hint {
+        color: #64748b;
+      }
+      @keyframes launch-rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes launch-dot {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+      }
+      @keyframes launch-slide {
+        0% {
+          transform: translateX(-105%);
+        }
+        100% {
+          transform: translateX(265%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #launch-screen,
+        #launch-screen * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <script id="launch-screen-boot">
+      window.__launchStartMs = (window.performance && performance.now) ? performance.now() : Date.now();
+    </script>
+<!-- launch-screen:head:end -->
+  </head>
 
   <body>
+<!-- launch-screen:body:start -->
+    <div id="launch-screen" role="status" aria-live="polite" aria-busy="true">
+      <div class="launch-inner">
+        <div class="launch-mark">
+          <div class="launch-glow" aria-hidden="true"></div>
+          <div class="launch-badge">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M24 15.2c-3.1-2.3-6.8-3.5-10.9-3.5H8.6v21h4.5c4.1 0 7.8 1.2 10.9 3.5 3.1-2.3 6.8-3.5 10.9-3.5h4.5v-21h-4.5c-4.1 0-7.8 1.2-10.9 3.5Z"
+                    opacity="0.95" />
+              <path d="M24 15.2v21" opacity="0.9" />
+              <path d="M14.2 19.3h4.2M14.2 24h4.2M29.6 19.3h4.2M29.6 24h4.2" opacity="0.62" />
+              <path d="M36.8 3.6l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1 1.1-2.6Z"
+                    fill="currentColor" stroke="none" opacity="0.92" />
+              <path d="M11.6 8.4l0.9 2.1 2.1 0.9-2.1 0.9-0.9 2.1-0.9-2.1-2.1-0.9 2.1-0.9 0.9-2.1Z"
+                    fill="currentColor" stroke="none" opacity="0.55" />
+            </svg>
+          </div>
+        </div>
+        <h1 class="launch-title">단어사전</h1>
+        <div class="launch-label">Vocab &amp; Dictionary</div>
+        <p class="launch-sub">71,384단어 오프라인 영한사전 · 스마트 복습</p>
+      </div>
+      <div class="launch-foot">
+        <div class="launch-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="launch-bar">
+          <div class="launch-track"><div id="launch-fill" class="launch-fill is-indeterminate"></div></div>
+          <div id="launch-status" class="launch-status">앱을 준비하고 있어요</div>
+        </div>
+        <div id="launch-hint" class="launch-hint">네트워크가 느리면 조금 더 걸릴 수 있어요</div>
+      </div>
+    </div>
+    <script id="launch-screen-js">
+      (function () {
+        var MIN_VISIBLE_MS = 900;
+        var FADE_MS = 460;
+        var startMs =
+          typeof window.__launchStartMs === 'number'
+            ? window.__launchStartMs
+            : (window.performance && performance.now ? performance.now() : Date.now());
+        var screen = document.getElementById('launch-screen');
+        var fill = document.getElementById('launch-fill');
+        var statusEl = document.getElementById('launch-status');
+        var hintEl = document.getElementById('launch-hint');
+        var hiding = false;
+
+        function now() {
+          return window.performance && performance.now ? performance.now() : Date.now();
+        }
+
+        function markProgress() {
+          if (screen) screen.classList.add('is-progress');
+        }
+
+        function setStatus(text) {
+          if (!screen || hiding) return;
+          markProgress();
+          if (statusEl) statusEl.textContent = text;
+        }
+
+        function setProgress(loaded, total) {
+          if (!screen || hiding) return;
+          markProgress();
+          var pct = 0;
+          if (total > 0 && isFinite(loaded)) {
+            pct = Math.max(0, Math.min(100, (loaded / total) * 100));
+          }
+          if (fill) {
+            if (total > 0) {
+              fill.classList.remove('is-indeterminate');
+              fill.style.width = pct.toFixed(1) + '%';
+            } else {
+              fill.classList.add('is-indeterminate');
+            }
+          }
+          if (statusEl) {
+            statusEl.textContent =
+              total > 0 ? '사전 데이터 내려받는 중 · ' + Math.round(pct) + '%' : '사전 데이터 내려받는 중…';
+          }
+        }
+
+        function hide() {
+          if (!screen || hiding) return;
+          hiding = true;
+          var wait = Math.max(0, MIN_VISIBLE_MS - (now() - startMs));
+          window.setTimeout(function () {
+            screen.classList.add('is-hidden');
+            screen.setAttribute('aria-busy', 'false');
+            document.documentElement.classList.remove('launch-active');
+            window.setTimeout(function () {
+              if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
+              screen = null;
+              try {
+                window.dispatchEvent(new Event('app-launch-hidden'));
+              } catch (e) {}
+            }, FADE_MS + 60);
+          }, wait);
+        }
+
+        window.__setLaunchStatus = setStatus;
+        window.__setLaunchProgress = setProgress;
+        window.__hideLaunchScreen = hide;
+        window.__launchIsVisible = function () {
+          return !hiding && !!screen;
+        };
+
+        // Keep the page from scrolling behind the overlay.
+        document.documentElement.classList.add('launch-active');
+
+        // If the bundle never signals readiness (offline, slow network), say
+        // something gentle instead of leaving a silent logo on screen.
+        window.setTimeout(function () {
+          if (!hiding && hintEl) hintEl.style.opacity = '1';
+        }, 10000);
+      })();
+    </script>
+<!-- launch-screen:body:end -->
+
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/eng-dict-web/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/eng-dict-web/_expo/static/js/web/__common-123be4e196fd237f79ac9ef0ec74ce9b.js" defer></script><script src="/eng-dict-web/_expo/static/js/web/entry-c64c3e34a5bf6a3d66b3f865b2a680f9.js" defer></script>
+  <script src="/eng-dict-web/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/eng-dict-web/_expo/static/js/web/__common-a8688042cbdda09de171f58fe929a5a8.js" defer></script><script src="/eng-dict-web/_expo/static/js/web/entry-bc609b829abe7f05d8bcf2edce48a18c.js" defer></script>
 </body>
 </html>
