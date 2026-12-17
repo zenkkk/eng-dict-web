@@ -1,0 +1,33 @@
+{
+  "name": "단어사전 – 영한사전·단어장",
+  "short_name": "단어사전",
+  "description": "71,384단어가 통째로 들어 있는 오프라인 영한사전과 간격반복 단어장.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/eng-dict-web/",
+  "scope": "/eng-dict-web/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "/eng-dict-web/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/eng-dict-web/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/eng-dict-web/icons/apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
